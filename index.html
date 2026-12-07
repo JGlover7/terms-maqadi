@@ -1,11 +1,25 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-lang="ar">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الشروط والأحكام — مقاضي</title>
-<meta name="description" content="الشروط والأحكام — مقاضي">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600&display=swap" rel="stylesheet">
+<meta name="description" content="الشروط والأحكام — مقاضي · Maqadi Terms &amp; Conditions">
+<script>
+(function () {
+  var lang = "ar";
+  try {
+    var q = new URLSearchParams(location.search).get("lang");
+    var saved = null; try { saved = localStorage.getItem("maqadi-terms-lang"); } catch (e) {}
+    if (q === "ar" || q === "en") lang = q;
+    else if (saved === "ar" || saved === "en") lang = saved;
+    else lang = /^ar/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "") ? "ar" : "en";
+  } catch (e) {}
+  var h = document.documentElement;
+  h.setAttribute("data-lang", lang); h.lang = lang; h.dir = lang === "ar" ? "rtl" : "ltr";
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600&family=Source+Serif+4:opsz,wght@8..60,500&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg: #f6f4ef; --card: #ffffff; --fg: #1f232b; --muted: #5c606a; --soft: #9a9ca3; --accent: #8a9a7b;
@@ -41,14 +55,30 @@ h3 { font-size: .75rem; font-weight: 700; text-transform: none; letter-spacing: 
 a { color: var(--fg); text-decoration-color: var(--accent); text-underline-offset: 3px; }
 footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid rgba(127,127,127,.2); font-size: .85rem; color: var(--soft); }
 @media (min-width: 640px) { .wrap { padding-top: 5rem; } .card { padding: 2.25rem; } .intro, .body { font-size: 1.05rem; } }
+
+/* language switch */
+.lang-switch { position: absolute; top: 1.1rem; inset-inline-end: 1.25rem; display: inline-flex; background: var(--card); border-radius: 999px; padding: 3px; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 4px 14px -8px rgba(0,0,0,.18); }
+.lang-switch button { border: 0; background: transparent; color: var(--muted); font: 500 .85rem/1 var(--sans); padding: .55rem .9rem; border-radius: 999px; cursor: pointer; }
+.lang-switch button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+.wrap { position: relative; }
+[data-lang-block] { display: none; }
+html[data-lang="ar"] [data-lang-block="ar"], html[data-lang="en"] [data-lang-block="en"] { display: block; }
+[data-lang-block="en"] { --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif; font-family: var(--sans); }
+[data-lang-block="en"] .eyebrow { text-transform: uppercase; letter-spacing: .12em; }
+.note { margin-top: 3rem; font-size: .9rem; color: var(--soft); }
 </style>
 </head>
 <body>
 <main class="wrap">
+<div class="lang-switch" role="group" aria-label="Language / اللغة">
+<button type="button" data-set-lang="ar" lang="ar">العربية</button>
+<button type="button" data-set-lang="en" lang="en">English</button>
+</div>
+<div data-lang-block="ar" lang="ar" dir="rtl">
 <header>
 <p class="eyebrow">قانوني</p>
 <h1>الشروط والأحكام</h1>
-<p class="updated">آخر تحديث: 29 أكتوبر 2026</p>
+<p class="updated">آخر تحديث: 7 ديسمبر 2026</p>
 </header>
 <div class="card"><h2>نظرة سريعة</h2><ul><li>يجب أن يكون عمرك 18 عامًا أو أكثر لاستخدام مقاضي.</li><li>مقاضي أداة لتخطيط الوجبات الأسبوعية وقوائم المقاضي — والأسعار والسعرات فيه تقديرية، وليست نصيحة طبية أو غذائية.</li><li>تُدار الاشتراكات عبر App Store من Apple؛ ويمكنك إدارتها أو إلغاؤها من خلال حسابك في Apple.</li></ul></div>
 <div class="intro"><p>تحكم هذه الشروط والأحكام («الشروط») استخدامك لتطبيق مقاضي والخدمات المرتبطة به التي تقدمها <strong>Aligned Life Apps</strong> («نحن» أو «لنا» أو «خدماتنا»).</p>
@@ -109,7 +139,7 @@ footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid rgba(127,1
 <p>عند استخدام ميزات الصور (صورة الوجبة لتقدير سعراتها، أو صورة الثلاجة أو المكونات على الطاولة)، تُرسل الصورة التي تختارها بعد تصغيرها إلى خادمنا، ثم إلى خدمة Claude من Anthropic للتعرّف على الأكل أو المكونات. لا نخزّن الصورة ولا نستخدمها لأي غرض آخر، وتعالج Anthropic هذه البيانات وفق سياسة الخصوصية الخاصة بها.</p>
 <p>يستخدم خادمنا عنوان IP الخاص بك مؤقتًا لحساب عدد الصور اليومية ومنع إساءة الاستخدام، ولا يُحفظ في قاعدة بيانات. ويخضع عدد الصور اليومي لحد معيّن.</p>
 <p>للتحقق من اشتراكك، يفحص خادمنا إثبات الشراء الموقّع من Apple فقط، ولا نرى اسمك أو بيانات بطاقتك.</p>
-<p>لا يحتوي مقاضي على إعلانات أو أدوات تتبع إعلاني، ولا نبيع بياناتك أو نشاركها لأغراض إعلانية.</p>
+<p>لا يحتوي مقاضي على إعلانات، ولا نبيع بياناتك. نعلن عن مقاضي في تيك توك ونستخدم أداة TikTok لقياس نتائج إعلاناتنا، والمعرّف الإعلاني لجهازك لا يُرسل إلا إذا وافقت على طلب «السماح بالتتبّع» من Apple، كما هو موضح في سياسة الخصوصية.</p>
 <p>الوصول إلى الكاميرا والصور اختياري، ويُطلب فقط عند استخدام ميزات الصور. ويمكنك مسح بياناتك في أي وقت عبر «حسابي ← ابدأ من جديد» أو بحذف التطبيق.</p></div></section>
 <section><h2><span class="num">11</span><span>الإشعارات</span></h2>
 <div class="body"><p>قد يطلب مقاضي إذنًا لإرسال تذكير أسبوعي بتجهيز خطة الأسبوع. هذا التذكير إشعار محلي يجدوله جهازك، ولا يُرسل من خوادمنا.</p>
@@ -130,7 +160,7 @@ footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid rgba(127,1
 <p>لا يجوز لك نسخ أو تعديل أو توزيع أو إعادة إنتاج أو بيع أو إعادة نشر أو إنشاء أعمال مشتقة من أي جزء من التطبيق أو محتواه دون إذن كتابي منا.</p></div></section>
 <section><h2><span class="num">15</span><span>خدمات الطرف الثالث</span></h2>
 <div class="body"><p>قد يعتمد مقاضي على خدمات الطرف الثالث لأغراض مثل المشتريات وتحليل الصور وإحصاءات الاستخدام والاشتراك والاستضافة وأداء التطبيق.</p>
-<p>قد يخضع استخدامك لـ App Store من Apple أو خدمة Claude من Anthropic (عند تحليل الصور) أو PostHog وRevenueCat (للإحصاءات) أو واتساب (عند مشاركة القائمة) أو خدمات الطرف الثالث الأخرى أيضًا لشروطها وسياساتها الخاصة.</p>
+<p>قد يخضع استخدامك لـ App Store من Apple أو خدمة Claude من Anthropic (عند تحليل الصور) أو PostHog وRevenueCat (للإحصاءات) أو TikTok (لقياس الإعلانات) أو واتساب (عند مشاركة القائمة) أو خدمات الطرف الثالث الأخرى أيضًا لشروطها وسياساتها الخاصة.</p>
 <p>أسماء السوبرماركت المذكورة في التطبيق تُستخدم لتقدير الأسعار فقط، ولا تربطنا بها أي شراكة أو رعاية. وكذلك مصادر البيانات المذكورة (مثل الهيئة العامة للإحصاء وUSDA ومنظمة الصحة العالمية) لا ترتبط بنا ولا تؤيد التطبيق.</p>
 <p>لسنا مسؤولين عن منصات الطرف الثالث أو خدماتها أو انقطاعها أو سياساتها أو قرارات الدفع المتخذة منها.</p></div></section>
 <section><h2><span class="num">16</span><span>إخلاء الضمانات</span></h2>
@@ -156,6 +186,137 @@ footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid rgba(127,1
 <p>البريد الإلكتروني: <a href="mailto:maqadi@alignedlifeapps.com">maqadi@alignedlifeapps.com</a></p>
 <p>الموقع الإلكتروني: <a href="https://alignedlifeapps.com">AlignedLifeApps.com</a></p></div></section>
 <footer>© Aligned Life Apps</footer>
+</div>
+<div data-lang-block="en" lang="en" dir="ltr">
+<header>
+<p class="eyebrow">Legal</p>
+<h1>Terms &amp; Conditions</h1>
+<p class="updated">Last updated: 7 December 2026</p>
+</header>
+<div class="card"><h2>At a glance</h2><ul><li>You must be 18 or older to use Maqadi.</li><li>Maqadi is a tool for planning weekly meals and grocery lists — its prices and calories are estimates, not medical or nutritional advice.</li><li>Subscriptions are managed through Apple's App Store; you can manage or cancel them from your Apple account.</li></ul></div>
+<div class="intro"><p>These Terms &amp; Conditions (the “Terms”) govern your use of the Maqadi app and related services provided by <strong>Aligned Life Apps</strong> (“we”, “us” or “our services”).</p>
+<p>Our services include:</p>
+<ul><li>Maqadi (مقاضي)</li></ul>
+<p>By using or accessing the Maqadi app, you agree to these Terms.</p>
+<p>If you do not agree, please do not use the app.</p></div>
+<section><h2><span class="num">01</span><span>Eligibility</span></h2>
+<div class="body"><p>You must be at least 18 years old to use Maqadi.</p>
+<p>The app is intended for adults planning meals for themselves and their families, and is not designed to be used by minors on their own. If you enter information about children in your household (such as their age group to calculate portions), you are responsible for doing so as their parent or the responsible adult.</p></div></section>
+<section><h2><span class="num">02</span><span>Nature of the services</span></h2>
+<div class="body"><p>Maqadi provides tools to plan the week's meals and prepare a grocery list based on your family, budget and supermarket.</p>
+<p>Maqadi's services may include:</p>
+<ul><li>A weekly meal plan based on household size, chosen meals and preferred cuisines</li><li>Recipes with ingredients and preparation steps</li><li>A grocery list sorted by supermarket section, which you can share</li><li>Estimated grocery prices compared with your budget</li><li>Dish suggestions from ingredients you choose, or from a photo of your fridge or ingredients</li><li>Estimated calories and nutritional values for a meal from its photo</li><li>Excluding ingredients you mark as an allergy or as food you avoid</li><li>A Ramadan mode for planning iftar and suhoor</li><li>Reminders to prepare the week's plan</li></ul>
+<p>These tools are for planning, organisation and general information only.</p>
+<p>They do not provide:</p>
+<ul><li>Medical advice</li><li>Diagnosis or treatment</li><li>A therapeutic diet plan or medical diet</li><li>Personalised nutrition consultation</li><li>A guarantee that any dish is free from allergens</li><li>Guaranteed prices, or prices matching a particular branch</li></ul>
+<p>Prices in Maqadi are estimates, based on average Saudi prices from the General Authority for Statistics, for the regular price without offers and for the pack size shown in the list, and may vary by supermarket, branch and time. Calories and nutritional values are estimates, calculated from the US Department of Agriculture (USDA) food database, and photo estimates are approximate.</p>
+<p>If you or a member of your family has a food allergy, a health condition or special dietary needs (such as pregnancy, diabetes or feeding infants), consult a doctor or qualified dietitian, and always check ingredient labels before cooking.</p>
+<p>If you have symptoms of a severe allergic reaction or need urgent help, contact your local emergency services immediately.</p></div></section>
+<section><h2><span class="num">03</span><span>Accounts</span></h2>
+<div class="body"><p>Maqadi does not require you to create an account or sign in.</p>
+<p>Your settings, plan and grocery list are stored on your device. Your subscription is linked to your Apple account (Apple ID).</p>
+<p>You can erase all your Maqadi data at any time from Settings using the “Start over” option. This permanently erases your settings, plan, grocery list and reminder from the device, and they cannot be recovered afterwards. Erasing your data does not affect your Apple subscription.</p></div></section>
+<section><h2><span class="num">04</span><span>Purchases, subscriptions and free features</span></h2>
+<div class="body"><p>Some features may be available for free, while full access to Maqadi's features requires a paid subscription.</p>
+<p>Maqadi currently offers two auto-renewing subscriptions: monthly and yearly, and each may include a free trial for new subscribers.</p>
+<p>Paid access may include:</p>
+<ul><li>Auto-renewing subscriptions</li><li>Free trials</li><li>Limited-time offers</li><li>Other paid features shown at the time of purchase</li></ul>
+<p>The exact price, included features, subscription length and purchase terms will be shown before you confirm a purchase.</p></div></section>
+<section><h2><span class="num">05</span><span>One-time purchases</span></h2>
+<div class="body"><p>Maqadi does not currently offer one-time purchases.</p>
+<p>If we add one-time purchases in the future, payment will be charged to your Apple App Store account when you confirm the purchase, they will not renew automatically, and their terms will be shown before purchase.</p>
+<p>Deleting the app does not automatically refund any purchase.</p></div></section>
+<section><h2><span class="num">06</span><span>Free trials and subscriptions</span></h2>
+<div class="body"><p>Maqadi may offer a 7-day free trial to new subscribers. Trial eligibility is determined by Apple for each subscription group, so if you have used the trial on one of the two subscriptions, you will not receive it again on the other.</p>
+<p>The trial length, billing period, price, renewal terms and included features will be shown before purchase.</p>
+<p>Unless cancelled at least 24 hours before the end of the trial period, the paid subscription starts automatically when the trial ends.</p>
+<p>If you buy an auto-renewing subscription:</p>
+<ul><li>Payment will be charged to your Apple App Store account when you confirm the purchase, or at the end of the free trial if there is one.</li><li>Your subscription renews automatically unless cancelled at least 24 hours before the end of the current billing period.</li><li>Your account may be charged for renewal within 24 hours before the end of the current billing period.</li><li>Prices may vary by country, currency, taxes and Apple's rules. The app may show estimated prices in your local currency; the price that applies is the one shown by the App Store when you confirm the purchase.</li></ul>
+<p>Deleting the app or erasing your data does not cancel your subscription.</p></div></section>
+<section><h2><span class="num">07</span><span>Managing or cancelling purchases</span></h2>
+<div class="body"><p>You can manage or cancel your subscription through:</p>
+<ul><li>iOS: your Apple App Store account settings on your device</li></ul>
+<p>After cancelling, access to paid features continues until the end of the current billing period, in line with Apple's rules.</p></div></section>
+<section><h2><span class="num">08</span><span>Restoring purchases</span></h2>
+<div class="body"><p>If you have subscribed to Maqadi before, you can restore your subscription using the “Restore” option in the app, on the same Apple account used for the purchase.</p>
+<p>Whether a purchase can be restored depends on the Apple account used for the original purchase and the status of the subscription.</p></div></section>
+<section><h2><span class="num">09</span><span>Payments and refunds</span></h2>
+<div class="body"><p>All payments are made through Apple's App Store.</p>
+<p>We do not process or store your payment card information.</p>
+<p>Refund requests must be made through Apple, unless the law requires otherwise.</p></div></section>
+<section><h2><span class="num">10</span><span>User data and privacy</span></h2>
+<div class="body"><p>Your use of Maqadi is also governed by the app's privacy policy: <a href="https://privacypolicy-maqadi.alignedlifeapps.com/">privacypolicy-maqadi.alignedlifeapps.com</a></p>
+<p>We collect and process data in accordance with that policy.</p>
+<p>Your settings, plan, grocery list and fridge contents are stored on your device. Children's ages and the names of ingredients you mark as an allergy or as food you avoid stay on the device, and are used only to calculate portions and exclude ingredients.</p>
+<p>To improve the app, we collect anonymous usage statistics through PostHog (such as the screens you visit, the main buttons, and setup choices as numbers and options, without the names of allergies or foods), and subscription statistics through RevenueCat (trial, subscription, renewal and cancellation). These statistics are linked to a random anonymous identifier, not to your name or email.</p>
+<p>When you use the photo features (a meal photo to estimate its calories, or a photo of your fridge or ingredients on the counter), the photo you choose is sent, after being reduced in size, to our server and then to Anthropic's Claude service to recognise the food or ingredients. We do not store the photo or use it for any other purpose, and Anthropic processes this data under its own privacy policy.</p>
+<p>Our server uses your IP address temporarily to count daily photos and prevent misuse; it is not saved in a database. The number of photos per day is subject to a limit.</p>
+<p>To verify your subscription, our server checks only Apple's signed proof of purchase; we do not see your name or card details.</p>
+<p>Maqadi contains no ads, and we do not sell your data. We advertise Maqadi on TikTok and use TikTok's tool to measure the results of our ads; your device's advertising identifier is only sent if you agree to Apple's “Allow Tracking” request, as explained in the privacy policy.</p>
+<p>Access to the camera and photos is optional and is only requested when you use the photo features. You can erase your data at any time via “My account → Start over”, or by deleting the app.</p></div></section>
+<section><h2><span class="num">11</span><span>Notifications</span></h2>
+<div class="body"><p>Maqadi may ask for permission to send a weekly reminder to prepare the week's plan. This reminder is a local notification scheduled by your device, and is not sent from our servers.</p>
+<p>Notifications are optional.</p>
+<p>You can turn off notifications at any time in your device settings.</p></div></section>
+<section><h2><span class="num">12</span><span>Acceptable use</span></h2>
+<div class="body"><p>You agree not to:</p>
+<ul><li>Use Maqadi for unlawful purposes</li><li>Attempt to reverse engineer, copy, disrupt or interfere with the services</li><li>Send inappropriate or illegal photos, or photos of other people without their permission, through the photo features</li><li>Attempt to get around the daily photo limit or send automated requests to our servers</li><li>Attempt unauthorised access to our systems</li><li>Use our content, recipes, plans, brand or materials for commercial purposes without written permission</li></ul></div></section>
+<section><h2><span class="num">13</span><span>User responsibility</span></h2>
+<div class="body"><p>You are responsible for how you use the plans, recipes, prices and estimates provided in Maqadi.</p>
+<p>You agree that decisions about your food and your family's food, including food allergies, children's portions, health and budget, are your responsibility alone.</p>
+<p>Always check product ingredients and labels before buying and cooking, and follow food safety practices when preparing, cooking and storing food.</p>
+<p>Maqadi may help you plan and save time and money, but it does not replace a doctor or dietitian.</p></div></section>
+<section><h2><span class="num">14</span><span>Intellectual property</span></h2>
+<div class="body"><p>All content, design, text, recipes, plans, features, images, graphics, branding, logos, the name “Maqadi” (مقاضي) and materials within the app are owned by or licensed to Aligned Life Apps.</p>
+<p>This includes, but is not limited to:</p>
+<ul><li>App content</li><li>Recipes and dish photos</li><li>Weekly plan structures</li><li>App design</li><li>Branding</li><li>Written text</li><li>Visual elements</li></ul>
+<p>You may not copy, modify, distribute, reproduce, sell, republish or create derivative works from any part of the app or its content without our written permission.</p></div></section>
+<section><h2><span class="num">15</span><span>Third-party services</span></h2>
+<div class="body"><p>Maqadi may rely on third-party services for purposes such as purchases, photo analysis, usage and subscription statistics, hosting and app performance.</p>
+<p>Your use of Apple's App Store, Anthropic's Claude service (when analysing photos), PostHog and RevenueCat (for statistics), TikTok (for ad measurement), WhatsApp (when sharing the list) or other third-party services may also be subject to their own terms and policies.</p>
+<p>Supermarket names mentioned in the app are used only to estimate prices; we have no partnership with or sponsorship from them. Likewise, the data sources mentioned (such as the General Authority for Statistics, the USDA and the World Health Organization) are not affiliated with us and do not endorse the app.</p>
+<p>We are not responsible for third-party platforms or services, their outages or policies, or payment decisions they make.</p></div></section>
+<section><h2><span class="num">16</span><span>Disclaimer of warranties</span></h2>
+<div class="body"><p>Maqadi is provided “as is” and “as available”.</p>
+<p>We do not guarantee that:</p>
+<ul><li>The app will work without interruption</li><li>The app will be free of errors</li><li>Prices will match those of the supermarket or branch where you shop</li><li>Calories, nutritional values or photo analysis results will be accurate</li><li>Ingredients will be available at your supermarket</li><li>Any dish will be free from allergens</li><li>Your groceries will stay within your budget</li></ul>
+<p>You use Maqadi at your own risk.</p></div></section>
+<section><h2><span class="num">17</span><span>Limitation of liability</span></h2>
+<div class="body"><p>To the maximum extent permitted by law, Aligned Life Apps will not be liable for:</p>
+<ul><li>Indirect, incidental, special or consequential damages</li><li>Allergic reactions or health problems resulting from foods or ingredients</li><li>Food or health decisions made based on the app's content or estimates</li><li>Price differences or going over budget</li><li>Loss of data stored on your device or beyond our reasonable control</li><li>App outages, errors or technical problems</li><li>Payment or refund decisions made by Apple</li><li>Any outcome resulting from reliance on the app's content, plans, recipes or estimates</li></ul></div></section>
+<section><h2><span class="num">18</span><span>Termination</span></h2>
+<div class="body"><p>We may suspend or end your access to Maqadi if you breach these Terms, misuse the services, or engage in activity that could harm our users, systems or business.</p>
+<p>You can stop using Maqadi at any time.</p>
+<p>You can erase your data using “Start over” in Settings, and cancel your subscription from your App Store settings.</p></div></section>
+<section><h2><span class="num">19</span><span>Changes to these Terms</span></h2>
+<div class="body"><p>We may update these Terms from time to time.</p>
+<p>If the changes are significant, we may notify users through the app or by another reasonable means.</p>
+<p>Continuing to use Maqadi after the changes take effect means you accept the updated Terms.</p></div></section>
+<section><h2><span class="num">20</span><span>Governing law</span></h2>
+<div class="body"><p>These Terms are governed by the laws applicable in the jurisdiction in which Aligned Life Apps operates, without regard to conflict-of-law principles.</p></div></section>
+<section><h2><span class="num">21</span><span>Contact</span></h2>
+<div class="body"><p>Aligned Life Apps</p>
+<p>Email: <a href="mailto:maqadi@alignedlifeapps.com">maqadi@alignedlifeapps.com</a></p>
+<p>Website: <a href="https://alignedlifeapps.com">AlignedLifeApps.com</a></p></div></section>
+<p class="note">This English version is provided for convenience. Maqadi is an Arabic-language app; if the two versions differ, the Arabic version applies.</p>
+<footer>© Aligned Life Apps</footer>
+</div>
 </main>
+<script>
+(function () {
+  var titles = { ar: "الشروط والأحكام — مقاضي", en: "Terms & Conditions — Maqadi" };
+  function setLang(lang, save) {
+    var h = document.documentElement;
+    h.setAttribute("data-lang", lang); h.lang = lang; h.dir = lang === "ar" ? "rtl" : "ltr";
+    document.title = titles[lang];
+    document.querySelectorAll("[data-set-lang]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-set-lang") === lang ? "true" : "false"); });
+    if (save) { try { localStorage.setItem("maqadi-terms-lang", lang); } catch (e) {} }
+  }
+  document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+    b.addEventListener("click", function () { setLang(b.getAttribute("data-set-lang"), true); });
+  });
+  setLang(document.documentElement.getAttribute("data-lang") || "ar", false);
+})();
+</script>
 </body>
 </html>
